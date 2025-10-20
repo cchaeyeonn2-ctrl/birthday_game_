@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday GAYEON</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    #scene {
+      width: 90vw;
+      height: 90vh;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background-image 0.8s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="scene" style="background-image: url('scene1.jpg');"></div>
+  <audio id="bgm" src="sano.mp3" preload="auto" loop></audio>
+
+  <script>
+    const scenes = [
+      'scene1.jpg',
+      'scene2.jpg',
+      'scene3.jpg',
+      'scene4.jpg',
+      'scene5.jpg',
+      'scene6.jpg',
+      'scene7.jpg',
+      'scene8.jpg',
+      'scene9.jpg',
+      'scene10.jpg',
+      'scene11.jpg'
+    ];
+
+    let index = 0;
+    let started = false;
+
+    const bgm = document.getElementById('bgm');
+    const sceneDiv = document.getElementById('scene');
+
+    // 이미지 미리 로드 (전환 시 깜박임 방지)
+    const preloaded = [];
+    scenes.forEach(src => {
+      const img = new Image();
+      img.src = src;
+      preloaded.push(img);
+    });
+
+    document.body.addEventListener('click', () => {
+      // 첫 클릭 시 배경음 재생
+      if (!started) {
+        bgm.play().catch(e => console.log('음악 재생 실패:', e));
+        started = true;
+      }
+
+      // 장면 전환
+      index++;
+      if (index < scenes.length) {
+        sceneDiv.style.backgroundImage = `url(${scenes[index]})`;
+      } else {
+        alert('Sano X Evelyn forever♥');
+      }
+    });
+  </script>
+
+</body>
+</html>
